@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<job id="StartSilksongMap">
+<script language="JScript"><![CDATA[
+var sh = new ActiveXObject("WScript.Shell");
+var fso = new ActiveXObject("Scripting.FileSystemObject");
+try {
+    var dir = fso.GetParentFolderName(WScript.ScriptFullName);
+    var script = fso.BuildPath(dir,"Start-Map.ps1");
+    if (!fso.FileExists(script)) {
+        WScript.Echo("Please extract the complete ZIP before starting the map.");
+    } else {
+        var ps = sh.ExpandEnvironmentStrings("%SystemRoot%") + "\\System32\\WindowsPowerShell\\v1.0\\powershell.exe";
+        sh.Run('"' + ps + '" -NoLogo -NoProfile -NonInteractive -STA -WindowStyle Hidden -ExecutionPolicy Bypass -File "' + script + '" -Quiet',0,false);
+    }
+} catch (e) {
+    WScript.Echo("Could not launch the map. Use Start-Map.cmd to see the error.");
+}
+]]></script>
+</job>
